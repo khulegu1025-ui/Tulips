@@ -49,9 +49,9 @@
           <path d="M-6-2C-36-6-49-29-52-59C-54-77-51-95-46-106C-38-90-26-88-15-73C-4-57 10-33 7-9Z" fill="url(#petal-left)"/>
           <path d="M2-1C28-4 47-26 50-57C53-78 49-96 43-108C35-91 22-87 11-69C-3-48-11-23-5-7Z" fill="url(#petal-right)"/>
           <path d="M0 1C-23 0-37-17-38-42C-39-61-26-74-18-90C-13-83-9-74-2-70C5-72 13-83 18-89C26-72 39-63 38-44C38-16 23 1 0 1Z" fill="url(#petal-front)"/>
-          <path d="M-44-99C-49-74-42-46-27-31M-20-80C-27-61-29-45-24-29M-1-103C-12-82-12-67-10-58M42-100C49-78 40-52 34-43" fill="none" stroke="#c2e2ff" stroke-width="1.2" stroke-linecap="round" opacity=".29"/>
-          <path d="M4-64C-3-38-1-13 1-4M26-64C32-42 20-15 8-5M-32-53C-33-31-20-13-7-5" fill="none" stroke="#163f86" stroke-width="1" opacity=".25"/>
-          <path d="M-17-86C-11-76-8-72-2-69C4-71 12-81 17-85" fill="none" stroke="#b1d9ff" stroke-width="1.2" opacity=".42"/>
+          <path d="M-44-99C-49-74-42-46-27-31M-20-80C-27-61-29-45-24-29M-1-103C-12-82-12-67-10-58M42-100C49-78 40-52 34-43" fill="none" stroke="#eadcff" stroke-width="1.2" stroke-linecap="round" opacity=".29"/>
+          <path d="M4-64C-3-38-1-13 1-4M26-64C32-42 20-15 8-5M-32-53C-33-31-20-13-7-5" fill="none" stroke="#54228e" stroke-width="1" opacity=".25"/>
+          <path d="M-17-86C-11-76-8-72-2-69C4-71 12-81 17-85" fill="none" stroke="#dcc7ff" stroke-width="1.2" opacity=".42"/>
         </g>
       </g>
     </g>`;
@@ -90,7 +90,7 @@
     garden.removeAttribute('aria-hidden');
     garden.inert = false;
     body.classList.add('bloomed', 'growing');
-    announcement.textContent = 'Your blue tulips are blooming. A little something, just for you.';
+    announcement.textContent = 'Your violet tulips are blooming. A little something, just for you.';
     window.setTimeout(() => replayButton.focus({ preventScroll: true }), reducedMotion.matches ? 20 : 4700);
   }
   bloomButton.addEventListener('click', reveal);

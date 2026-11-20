@@ -2,7 +2,7 @@
   color-scheme: dark;
   --ink: #dce8f7;
   --muted: #8c9bad;
-  --blue: #92bdf9;
+  --violet: #b59af4;
   --bg: #050b16;
 }
 * { box-sizing: border-box; }
@@ -69,7 +69,7 @@ main { min-height: calc(100svh - 144px); }
 .eyebrow { margin: 0; font-size: 9px; font-weight: 400; letter-spacing: 3.1px; line-height: 1.7; color: #8396b0; }
 h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-weight: 400; letter-spacing: -2.1px; }
 h1 { margin: 17px 0 20px; font-size: clamp(48px, 5.3vw, 72px); line-height: 1.09; }
-h1 em, h2 em { color: var(--blue); font-weight: 400; }
+h1 em, h2 em { color: var(--violet); font-weight: 400; }
 .intro-note { color: var(--muted); font-size: 13px; letter-spacing: .3px; margin: 0 0 33px; line-height: 1.7; }
 .bloom-button {
   display: inline-flex; align-items: center; gap: 27px; color: #d9e8ff; padding: 15px 23px 15px 27px;
@@ -111,7 +111,7 @@ h2 { font-size: clamp(40px, 4.6vw, 62px); line-height: 1.12; margin: 14px 0 14px
 .fireflies { position: absolute; inset: 0; pointer-events: none; }
 .firefly {
   position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%;
-  background: #b1d4ff; box-shadow: 0 0 8px #73b8ff, 0 0 18px #558edf66; opacity: 0;
+  background: #dcc7ff; box-shadow: 0 0 8px #b99cff, 0 0 18px #8352d866; opacity: 0;
 }
 .bloomed .firefly { animation: drift var(--time) ease-in-out calc(var(--delay) + 3s) infinite; }
 .garden-footer { position: absolute; z-index: 4; width: 100%; bottom: 56px; text-align: center; opacity: 0; pointer-events: none; }
