@@ -30,6 +30,8 @@ You need Node.js 20.19 or newer.
 3. npm install
 4. npm run dev      opens a live preview that reloads as you edit
 5. npm run build    writes the new dist/index.html
+6. npm run deploy   builds, then publishes it to the live GitHub Pages site
+                    (the gh-pages branch; the photos in it are public)
 
 All the words on screen, and which photo gets which effect, are in
 src/config.js. The effects are: petals, code, scan, focus, ink.
