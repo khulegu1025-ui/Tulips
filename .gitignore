@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Private photos stay out of the public repo
+photos/
+.DS_Store

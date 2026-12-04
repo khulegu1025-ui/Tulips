@@ -3,94 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050b16">
-  <meta name="description" content="A little midnight garden of violet tulips. Open your gift and watch them bloom.">
+  <meta name="theme-color" content="#04030a">
+  <meta name="description" content="One violet tulip, and every memory that grew from it.">
   <meta property="og:title" content="Some flowers, just for you.">
   <meta property="og:description" content="A little something, in your favorite shade of violet.">
-  <meta property="og:url" content="https://blue-tulips-for-you.fizzynote16.chatgpt.site">
-  <title>Violet Tulips — For You</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="garden.js" defer></script>
+  <title>Midnight Blooms — For You</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1426'/%3E%3Cpath d='M32 53V31M32 47C21 44 20 38 20 36C28 38 31 41 32 47Z' fill='none' stroke='%2377afad' stroke-width='2'/%3E%3Cpath d='M32 35C17 35 17 21 20 12L27 18L32 9L37 18L44 12C47 24 45 35 32 35Z' fill='%239b72e8'/%3E%3C/svg%3E">
 </head>
 <body>
-  <div class="atmosphere" aria-hidden="true">
-    <div class="aura aura-one"></div><div class="aura aura-two"></div>
-    <div id="stars" class="stars"></div><div class="grain"></div>
-  </div>
+  <canvas id="scene" tabindex="-1" aria-label="A violet tulip in a midnight meadow, surrounded by photos"></canvas>
 
-  <header class="topbar">
-    <a class="wordmark" href="./" aria-label="Violet Tulips home">
-      <svg viewBox="0 0 24 30" fill="none" aria-hidden="true"><path d="M12 28V14M12 23C5 23 3 19 3 17C8 17 11 19 12 23ZM12 26C18 25 21 21 21 18C16 19 13 22 12 26Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M5 3L8.5 6L12 2L15.5 6L19 3V10C19 15 5 15 5 10Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
-      <span>midnight blooms</span>
-    </a>
-    <button class="sound-toggle" id="sound" type="button" aria-pressed="false" aria-label="Turn soft music on">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path class="sound-off-icon" d="M16 9L22 15M22 9L16 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path class="sound-on-icon" d="M15 8C18 10 18 14 15 16M18 5C23 9 23 15 18 19" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <span id="sound-label">Sound off</span>
-    </button>
-  </header>
-
-  <main>
-    <section class="intro" id="intro" aria-labelledby="intro-title">
-      <div class="gift-emblem" aria-hidden="true">
-        <span class="emblem-orbit"></span>
-        <svg viewBox="0 0 100 138" fill="none">
-          <defs><linearGradient id="mini-violet" x1="25" y1="20" x2="74" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#dcc7ff"/><stop offset=".45" stop-color="#9b72e8"/><stop offset="1" stop-color="#54228e"/></linearGradient><linearGradient id="mini-green" x1="33" y1="62" x2="63" y2="132"><stop stop-color="#78bfc1"/><stop offset="1" stop-color="#264751"/></linearGradient></defs>
-          <path d="M50 126V66" stroke="url(#mini-green)" stroke-width="2.5"/>
-          <path d="M49 111C27 105 24 89 23 81C44 86 51 98 49 111Z" fill="url(#mini-green)"/>
-          <path d="M51 122C75 111 76 98 76 89C56 97 49 111 51 122Z" fill="url(#mini-green)"/>
-          <path d="M50 68C20 66 18 40 24 19C34 24 41 31 50 46C59 29 65 24 77 19C81 44 79 68 50 68Z" fill="url(#mini-violet)"/>
-          <path d="M50 68C31 61 36 34 50 11C68 35 68 60 50 68Z" fill="url(#mini-violet)"/>
-          <path d="M27 23C32 38 38 43 43 49M52 17C45 34 44 42 45 51" stroke="#eadcff" stroke-width="1" stroke-linecap="round" opacity=".45"/>
-        </svg>
-      </div>
-      <p class="eyebrow">A LITTLE SOMETHING</p>
-      <h1 id="intro-title">Some flowers,<br><em>just for you.</em></h1>
-      <p class="intro-note">Just a reason to smile.</p>
-      <button class="bloom-button" id="bloom" type="button">
-        <span>Open your flowers</span>
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <span class="intro-footnote">a small gift that never wilts</span>
-    </section>
-
-    <section class="garden" id="garden" aria-label="Your violet tulip garden" aria-hidden="true" inert>
-      <div class="dedication">
-        <p class="eyebrow">EVERY PETAL, A LITTLE THOUGHT OF YOU</p>
-        <h2>For you, <em>in violet.</em></h2>
-        <p>Hope these make your day a little softer.</p>
-      </div>
-      <div class="flower-stage" id="flower-stage">
-        <div class="ground-glow" aria-hidden="true"></div>
-        <svg class="flower-art" id="flower-art" viewBox="0 45 900 720" role="img" aria-labelledby="flower-title flower-description">
-          <title id="flower-title">Seven violet tulips blooming under the stars</title>
-          <desc id="flower-description">Deep and soft-violet, cup-shaped tulips on gently curving green stems, surrounded by leaves and floating lights.</desc>
-          <defs>
-            <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#103d3c"/><stop offset=".4" stop-color="#53a29a"/><stop offset=".7" stop-color="#386966"/><stop offset="1" stop-color="#163e40"/></linearGradient>
-            <linearGradient id="leaf-left" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#0a2c30"/><stop offset=".55" stop-color="#287478"/><stop offset="1" stop-color="#6bb2af"/></linearGradient>
-            <linearGradient id="leaf-right" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#133b3d"/><stop offset=".6" stop-color="#236c68"/><stop offset="1" stop-color="#4c9e90"/></linearGradient>
-            <linearGradient id="petal-back" x1="0" y1="1" x2=".4" y2="0"><stop stop-color="#32115f"/><stop offset=".5" stop-color="#7040b8"/><stop offset="1" stop-color="#d6baff"/></linearGradient>
-            <linearGradient id="petal-left" x1="1" y1="1" x2="0" y2="0"><stop stop-color="#3c1768"/><stop offset=".5" stop-color="#7a4bd1"/><stop offset="1" stop-color="#cdb0ff"/></linearGradient>
-            <linearGradient id="petal-right" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#35144f"/><stop offset=".5" stop-color="#8151c9"/><stop offset="1" stop-color="#b99cf2"/></linearGradient>
-            <linearGradient id="petal-front" x1=".9" y1="1" x2=".2" y2="0"><stop stop-color="#3b1765"/><stop offset=".45" stop-color="#7041ba"/><stop offset="1" stop-color="#c59cff"/></linearGradient>
-            <linearGradient id="calyx" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5d9c9b"/><stop offset="1" stop-color="#123c4b"/></linearGradient>
-            <linearGradient id="blade" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#0b272b"/><stop offset="1" stop-color="#438a81"/></linearGradient>
-          </defs>
-          <g id="grass" aria-hidden="true"></g>
-          <g id="plants"></g>
-        </svg>
-        <div id="fireflies" class="fireflies" aria-hidden="true"></div>
-      </div>
-      <div class="garden-footer">
-        <p class="tap-hint">tap the garden for a little magic</p>
-        <button class="replay" id="replay" type="button" aria-label="Replay the tulips blooming">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10A8 8 0 1 1 5 17M4 4V10H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Bloom again</span>
+  <div class="ui" id="ui">
+    <header class="topbar">
+      <span class="wordmark">
+        <svg viewBox="0 0 24 30" fill="none" aria-hidden="true"><path d="M12 28V14M12 23C5 23 3 19 3 17C8 17 11 19 12 23ZM12 26C18 25 21 21 21 18C16 19 13 22 12 26Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M5 3L8.5 6L12 2L15.5 6L19 3V10C19 15 5 15 5 10Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span>midnight blooms</span>
+      </span>
+      <div class="actions">
+        <button class="chip" id="gyro" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 9C2 11 2 13 3 15M21 9C22 11 22 13 21 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span id="gyro-label">Tilt to look</span>
+        </button>
+        <button class="chip" id="sound" type="button" aria-pressed="false" aria-label="Turn soft music on">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path class="sound-off-icon" d="M16 9L22 15M22 9L16 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path class="sound-on-icon" d="M15 8C18 10 18 14 15 16M18 5C23 9 23 15 18 19" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span id="sound-label">Sound off</span>
         </button>
       </div>
+    </header>
+
+    <div class="loader" id="loader" role="status">
+      <span class="loader-label">gathering petals</span>
+      <span class="loader-track"><i id="loader-fill"></i></span>
+    </div>
+
+    <button class="start" id="start" type="button" hidden aria-label="Let the tulip bloom">
+      <span class="start-halo" aria-hidden="true"></span>
+      <span class="start-halo start-halo-2" aria-hidden="true"></span>
+      <span class="start-label" id="start-label"></span>
+    </button>
+
+    <div class="intro-text" id="intro-text">
+      <p class="eyebrow" id="intro-eyebrow"></p>
+      <h1 id="intro-title"></h1>
+    </div>
+
+    <p class="hint" id="hint"><span class="arrow arrow-l" aria-hidden="true">←</span><span id="hint-label"></span><span class="arrow arrow-r" aria-hidden="true">→</span></p>
+    <p class="locked" id="locked"></p>
+
+    <nav class="progress" id="progress" aria-label="0 of 5 memories found"></nav>
+
+    <section class="ending" id="ending" aria-hidden="true">
+      <p class="eyebrow" id="ending-eyebrow"></p>
+      <h2 id="ending-title"></h2>
+      <p class="ending-note" id="ending-note"></p>
+      <button class="replay" id="replay" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10A8 8 0 1 1 5 17M4 4V10H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="replay-label"></span>
+      </button>
     </section>
-  </main>
-  <footer class="page-footer"><span>a little love, a little magic</span><span class="tiny-star" aria-hidden="true">✧</span><span>always in bloom</span></footer>
-  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+
+    <p class="fallback">This little garden needs WebGL to grow.<br>Try opening it in Chrome, Safari or Firefox.</p>
+    <div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
